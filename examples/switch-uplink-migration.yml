@@ -1,0 +1,22 @@
+# Fictional change plan. Thresholds are specific to this example.
+change_id: CHG-DEMO-001
+title: Switch uplink migration
+scope: Move the fictional access switch DEMO-ACCESS-01 uplink from Port 47 to Port 48.
+before_checks:
+  - check: Confirm the current uplink is healthy and the destination port is available.
+    evidence: Timestamped interface status and error counters for Ports 47 and 48.
+  - check: Record the current VLAN and trunk settings.
+    evidence: Sanitized VLAN membership and trunk settings for the existing uplink.
+  - check: Establish a baseline for gateway reachability and packet loss.
+    evidence: Timestamped probe results from a fictional client VLAN before the move.
+after_checks:
+  - check: Confirm the new uplink negotiates at the expected speed and stays up.
+    evidence: Timestamped link status, speed, and error counters from Port 48.
+  - check: Verify the expected VLANs are present and the old uplink is inactive.
+    evidence: Post-change trunk status and interface status for both ports.
+  - check: Repeat the baseline reachability probes and compare packet loss.
+    evidence: Before and after probe results from the same fictional client VLAN.
+rollback_criteria:
+  - Roll back if Port 48 does not come up within 2 minutes of the move.
+  - Roll back if the client VLAN cannot reach its gateway for 60 consecutive seconds.
+  - Roll back if packet loss exceeds 1 percent during the 5-minute observation window.
