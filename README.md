@@ -24,3 +24,7 @@ The [fictional uplink migration plan](examples/switch-uplink-migration.yml) show
 Provide `change_id`, `title`, and `scope` as text. Add at least one item to both `before_checks` and `after_checks`, each with a `check` and the `evidence` to attach. Set `rollback_criteria` to a list of conditions that trigger rollback. Quote YAML text if it contains syntax such as a colon followed by a space.
 
 The CLI renders the plan offline. Engineers collect the evidence and make the rollback decision.
+
+## License
+
+[MIT](LICENSE)
