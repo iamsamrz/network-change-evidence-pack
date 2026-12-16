@@ -1,6 +1,6 @@
 # Network Change Evidence Pack
 
-[![CLI tests](https://github.com/iamsamrz/network-change-evidence-pack/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/iamsamrz/network-change-evidence-pack/actions/workflows/tests.yml) [![Latest release](https://img.shields.io/github/v/release/iamsamrz/network-change-evidence-pack?label=release)](https://github.com/iamsamrz/network-change-evidence-pack/releases/latest)
+[![CLI tests](https://github.com/iamsamrz/network-change-evidence-pack/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/iamsamrz/network-change-evidence-pack/actions/workflows/tests.yml) [![Latest release](https://img.shields.io/github/v/release/iamsamrz/network-change-evidence-pack?label=release)](https://github.com/iamsamrz/network-change-evidence-pack/releases/latest) [![License: MIT](https://img.shields.io/github/license/iamsamrz/network-change-evidence-pack?label=license)](https://github.com/iamsamrz/network-change-evidence-pack/blob/main/LICENSE)
 
 Generate a Markdown checklist from a YAML network change plan. Use it to record what to capture before a change, what to verify afterward, and when to roll back.
 
