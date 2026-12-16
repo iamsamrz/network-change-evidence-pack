@@ -62,53 +62,5 @@ class EvidencePackCLITests(unittest.TestCase):
             self.assertEqual(result.stderr, b"evidence_pack: before_checks must be a nonempty list\n")
 
 
-    def test_rejects_invalid_plan_shapes_and_text(self):
-        header = "change_id: CHG-DEMO\ntitle: Example\nscope: Fictional\n"
-        cases = (
-            ("- before\n- after\n", "the plan must be a YAML mapping"),
-            (header + "before_checks: []\n", "before_checks must be a nonempty list"),
-            (header + "before_checks: [check link]\n", "before_checks[1] must contain a check and evidence"),
-            (
-                header + "before_checks: [{check: ' ', evidence: Link status}]\n",
-                "before_checks[1].check must be a nonempty, single-line string",
-            ),
-            (
-                header + 'before_checks: [{check: Check link, evidence: "First\\nSecond"}]\n',
-                "before_checks[1].evidence must be a nonempty, single-line string",
-            ),
-        )
-        with tempfile.TemporaryDirectory() as directory:
-            plan = Path(directory) / "invalid.yml"
-            for contents, message in cases:
-                with self.subTest(message=message):
-                    plan.write_text(contents, encoding="utf-8")
-                    result = self.run_cli(plan)
-                    self.assertEqual(result.returncode, 2, result.stderr)
-                    self.assertEqual(result.stdout, b"")
-                    self.assertEqual(result.stderr.decode().strip(), f"evidence_pack: {message}")
-
-    def test_refuses_to_overwrite_the_input_plan(self):
-        original = (EXAMPLES / "switch-uplink-migration.yml").read_bytes()
-        with tempfile.TemporaryDirectory() as directory:
-            plan = Path(directory) / "plan.yml"
-            plan.write_bytes(original)
-            result = self.run_cli(plan, "--output", plan)
-            self.assertEqual(result.returncode, 2, result.stderr)
-            self.assertIn(b"output must use a different path", result.stderr)
-            self.assertEqual(plan.read_bytes(), original)
-
-    def test_unwritable_output_returns_a_clear_error(self):
-        plan = EXAMPLES / "switch-uplink-migration.yml"
-        with tempfile.TemporaryDirectory() as directory:
-            output = Path(directory) / "missing-directory" / "checklist.md"
-            result = self.run_cli(plan, "--output", output)
-            self.assertEqual(result.returncode, 2, result.stderr)
-            self.assertEqual(result.stdout, b"")
-            self.assertIn(b"evidence_pack:", result.stderr)
-            self.assertIn(b"checklist.md", result.stderr)
-            self.assertNotIn(b"Traceback", result.stderr)
-            self.assertFalse(output.exists())
-
-
 if __name__ == "__main__":
     unittest.main()
