@@ -38,7 +38,9 @@ unrounded total against the same 95% minimum that GitHub Actions uses.
 
 Open a pull request against `main` and bring the branch up to date with
 `main` before merging. Both jobs in the [CLI tests workflow](.github/workflows/tests.yml)
-must pass. GitHub automatically deletes eligible head branches after merging.
+must pass. Select **Enable auto-merge** while the required checks are pending
+to let GitHub merge the pull request once it meets the merge requirements.
+GitHub automatically deletes eligible head branches after merging.
 
 - **`test (3.9)`** runs the suite on the minimum supported Python version.
 - **`test (3.12)`** runs the suite with branch coverage and fails if total
