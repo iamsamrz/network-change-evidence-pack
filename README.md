@@ -25,6 +25,10 @@ Provide `change_id`, `title`, and `scope` as text. Add at least one item to both
 
 The CLI renders the plan offline. Engineers collect the evidence and make the rollback decision.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local tests, coverage, and the checks required to merge a pull request.
+
 ## License
 
 [MIT](LICENSE)
