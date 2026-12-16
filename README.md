@@ -4,6 +4,8 @@
 
 Generate a Markdown checklist from a YAML network change plan. Use it to record what to capture before a change, what to verify afterward, and when to roll back.
 
+[Try the live Evidence Pack demo](https://www.samzemeer.com/#evidence-pack-demo) with the fictional switch uplink migration plan.
+
 ## Quick start
 
 Requires Python 3.9 or newer. From the repository root:
