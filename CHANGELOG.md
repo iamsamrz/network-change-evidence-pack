@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [v1.1.0](https://github.com/iamsamrz/network-change-evidence-pack/releases/tag/v1.1.0) – 2026-12-16
+
 - Added a README coverage badge, expanded CLI tests, and required at least 95% coverage in GitHub Actions.
 - Added a contributor guide and a pull request checklist for local tests and coverage.
 
