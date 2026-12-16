@@ -8,3 +8,6 @@ See the [contributor guide](https://github.com/iamsamrz/network-change-evidence-
 
 - [ ] I ran the test suite locally and all tests passed.
 - [ ] I confirmed local coverage is at least 95%.
+
+While the required checks are pending, you can select **Enable auto-merge**.
+See the [merge instructions in CONTRIBUTING.md](https://github.com/iamsamrz/network-change-evidence-pack/blob/main/CONTRIBUTING.md#merge-requirements).
