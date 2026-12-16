@@ -1,5 +1,7 @@
 # Network Change Evidence Pack
 
+[![CLI tests](https://github.com/iamsamrz/network-change-evidence-pack/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/iamsamrz/network-change-evidence-pack/actions/workflows/tests.yml)
+
 Generate a Markdown checklist from a YAML network change plan. Use it to record what to capture before a change, what to verify afterward, and when to roll back.
 
 ## Quick start
