@@ -46,3 +46,21 @@ GitHub automatically deletes eligible head branches after merging.
 - **`test (3.12)`** runs the suite with branch coverage and fails if total
   coverage falls below 95%. The run's `coverage` artifact contains the JSON
   report when coverage collection succeeds.
+
+## Changelog entries
+
+Add a short bullet under [Unreleased](CHANGELOG.md#unreleased) in the same pull
+request as any user-facing change. Describe what users will see, such as a new
+CLI option, a validation fix, or a change to the generated checklist. Routine
+test refactors and formatting-only edits can skip the changelog.
+
+## Preparing a release
+
+1. Add a version heading directly below **Unreleased**. Use the tag, a link to its
+   GitHub release, and the release date in YYYY-MM-DD format. Follow the
+   [v1.0.0 entry](CHANGELOG.md#v100--2026-12-16) as a format example.
+2. Move the bullets included in the release beneath the new heading. Keep the
+   **Unreleased** heading at the top for future changes.
+3. Merge the changelog update and tag that commit with the matching version.
+   When publishing the GitHub release, use the bullets from the versioned section
+   as the release notes and verify the heading link opens the published release.
